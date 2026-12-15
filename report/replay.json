@@ -1,0 +1,27 @@
+{
+  "counts": [
+    4200,
+    3931,
+    2844,
+    1669,
+    796,
+    567,
+    8
+  ],
+  "representatives": 567,
+  "first_three": [
+    "CHEMBL186720",
+    "CHEMBL452021",
+    "CHEMBL473"
+  ],
+  "top_three": [
+    "CHEMBL186720",
+    "CHEMBL54429",
+    "CHEMBL473"
+  ],
+  "poses": 24,
+  "failures": 0,
+  "tables_matched": 9,
+  "replay_pages": 5,
+  "negative_test": "검산 실패 / 생성 중단: counts.csv"
+}
