@@ -7,7 +7,7 @@ import pymupdf
 d=docx.Document('report/final.docx')
 assert d.styles['Normal'].font.size.pt==11
 s=json.loads(Path('report/solar.json').read_text(encoding='utf8'))
-assert all(v in [p.text for p in d.paragraphs] for v in s['body'].values())
+assert all(any(v in p.text for p in d.paragraphs) for v in s['body'].values())
 r=pd.read_csv('experiment/ranking.csv')
 assert len(r)==r.core.nunique()==8
 assert (r[['CNNscore','CNNaffinity']].rank(ascending=False).sum(axis=1)==r.sumRank).all()

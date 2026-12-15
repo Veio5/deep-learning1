@@ -27,7 +27,9 @@ label(sec.header.paragraphs[0],'DEEP LEARNING     /     ONCOLOGY                
 foot=sec.footer.paragraphs[0];foot.alignment=2;label(foot,'ER 양성 유방암     /     3ERT                                      ',gray)
 field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');foot._p.append(field)
 def h(x):d.add_heading(x,1)
-def body(k):d.add_paragraph(t[k])
+def body(k):
+ keys=[k]+sorted([x for x in t if x.startswith(k) and x[len(k):].isdigit()],key=lambda x:int(x[len(k):]))
+ d.add_paragraph(' '.join(t[x] for x in keys))
 def cap(x):d.add_paragraph(x,'Caption')
 def fig(n,w=16.6):
  p=d.add_paragraph();p.alignment=1;p.paragraph_format.space_after=Pt(1)
@@ -90,6 +92,7 @@ d.add_heading('참고 문헌과 데이터',2)
 for line in ['[1] 미국 국립암연구소(NCI), Hormone Therapy for Breast Cancer. cancer.gov/types/breast/breast-cancer-treatment/hormone-therapy','[2] Shiau et al. Cell (1998). ERα와 4-하이드록시타목시펜 복합체. doi.org/10.2210/pdb3ERT/pdb','[3] Wu et al. Chem. Sci. (2018). MoleculeNet · Lipophilicity, Delaney, Tox21. doi.org/10.1039/C7SC02664A','[4] McNutt et al. J. Cheminform. (2021). GNINA 1.0. doi.org/10.1186/s13321-021-00522-2']:cap(line)
 cap('[5] UniProt P03372 · uniprot.org/uniprotkb/P03372/entry     [6] NCI · cancer.gov/about-cancer/treatment/drugs/letrozole')
 cap('분석 환경   RDKit 2026.09.3 · scikit-learn 1.10.0 · GNINA 1.1 · 본문 작성 Solar Pro 4')
+assert all(any(value in p.text for p in d.paragraphs) for value in t.values()),'Solar 본문 누락'
 d.save('report/final.docx')
 
 
