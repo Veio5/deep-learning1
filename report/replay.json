@@ -1,27 +1,35 @@
 {
-  "counts": [
-    4200,
-    3931,
-    2844,
-    1669,
-    796,
-    567,
-    8
-  ],
-  "representatives": 567,
-  "first_three": [
-    "CHEMBL186720",
-    "CHEMBL452021",
-    "CHEMBL473"
-  ],
-  "top_three": [
-    "CHEMBL186720",
-    "CHEMBL54429",
-    "CHEMBL473"
-  ],
-  "poses": 24,
-  "failures": 0,
-  "tables_matched": 9,
-  "replay_pages": 5,
-  "negative_test": "검산 실패 / 생성 중단: counts.csv"
+  "date_KST": "2026-12-18",
+  "recalculation": {
+    "inputs": "same prepared OHT and receptor; same GNINA binary and seeds; reran local training, BRICS, graph inference, OHT and candidate docking in separate checkout",
+    "comparison": "skill/compare.py",
+    "structures": 8400,
+    "graph_rows": 1204,
+    "pose_rows": 117,
+    "ranked": 12,
+    "max_abs_difference_final_csv": 0,
+    "max_abs_difference_test_summary": 4.572754030429671e-06,
+    "negative_test": "adding 0.01 to first CNNscore in a temporary copy of study/ranking.csv raised AssertionError"
+  },
+  "solar_replay": {
+    "model": "upstage/solar-pro4",
+    "input_sha256": "e88c633ed7ae13dff7b858af353313acfed6b45b92c265db2b457c762deb7f7d",
+    "independent_response_sha256": "453721a7afd5fd7996b49d1c9f5e20c54947a06357ddc9cce74ebd6f1ce55b17",
+    "identical_prose": false,
+    "identical_plots": 5,
+    "identical_table_rows": 51,
+    "table_sha256": "09199ae215ae57cf6ccfee9ae9424bd30f6209aeeee58cbd8fae51646aae42ba",
+    "output_pages": [
+      5,
+      5
+    ],
+    "lead": [
+      "CHEMBL1682808은 벤젠 고리와 질소를 포함한 융합 고리가 에스터 결합을 통해 이어진 구조를 가진다.",
+      "CHEMBL1682808은 벤젠 고리와 질소를 포함한 융합 고리가 에스터 결합을 통해 이어진 구조이다."
+    ],
+    "tradeoff": [
+      "종합 선두의 간 손상 예측 점수가 높으며, DILI 기준을 추가하였을 때 BR03922만 잔류하고 도킹 순위는 최하위였다.",
+      "종합 선두의 간 손상 예측 점수가 높으며 기준을 추가했을 때 BR03922만 잔류하고 도킹 순위는 최하위였다."
+    ]
+  }
 }

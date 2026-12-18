@@ -20,6 +20,9 @@ for attempt in range(4):
   from audit import verify
   from audit import read as csv
   assert '다른 구조를 선호' not in data['selection']
+  import re
+  assert re.search('중복.{0,6}제거(하|했|된|한|후|해|되|를 수행)',data['library'])
+  assert '중복 제거와' not in data['library']
   assert verify() in data['lead'] and '에스터' in data['lead']
   assert '유방암' in data['target'] and 'ERα' in data['target']
   assert 'BRICS' in data['library'] and '3ERT' in data['target']
