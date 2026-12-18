@@ -18,9 +18,14 @@ for attempt in range(4):
   data=json.JSONDecoder().raw_decode(raw[raw.index('{'):])[0]
   assert set(data)==set( 'title target library models validation selection lead tradeoff limits sensitivity stability control'.split())
   from audit import verify
-  assert verify() in data['lead']
+  from audit import read as csv
+  assert '다른 구조를 선호' not in data['selection']
+  assert verify() in data['lead'] and '에스터' in data['lead']
+  assert '유방암' in data['target'] and 'ERα' in data['target']
+  assert 'BRICS' in data['library'] and '3ERT' in data['target']
+  assert csv('ranking').query('DILI<0.5').id.iloc[0] in data['tradeoff']
   assert 'ERα' in data['title'] and '유방암' in data['title']
-  assert not any(bad in raw for bad in ['BENZ','서술한다','추측하지','누락하지','과장하지','활성형','벤질','포켓 내','효능과 안전성','명시한다'])
+  assert not any(bad in raw for bad in ['BENZ','서술한다','추측하지','누락하지','과장하지','활성형','벤질','포켓 내','효능과 안전성','명시한다','척추','차단하는 ER','수가 줄였다'])
   break
  except (ValueError,AssertionError,KeyError):
   if attempt==3:raise

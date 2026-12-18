@@ -15,7 +15,7 @@ fig,ax=plt.subplots(figsize=(8,2.75))
 for k,color,dy in [('ChEMBL',blue,5),('BRICS',green,-16)]:
  ax.plot(f.stage,f[k],'o-',lw=2,color=color,label=k)
  for i,v in enumerate(f[k]):
-  ax.annotate(str(v),(i,v),xytext=(0,dy),textcoords='offset points',ha='center',color=color)
+  ax.annotate(str(v),(i,v),xytext=(0,dy if f.ChEMBL[i]>=f.BRICS[i] else (-16 if k=='ChEMBL' else 5)),textcoords='offset points',ha='center',color=color)
 ax.set_ylim(-730,4850);ax.legend(frameon=False);ax.set_ylabel('남은 구조 수');ax.grid(axis='y',alpha=.15)
 save('flow')
 fig,(x,y)=plt.subplots(1,2,figsize=(8,3.2))
