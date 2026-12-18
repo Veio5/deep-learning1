@@ -1,3 +1,6 @@
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 """Run in the pinned Python 3.12 environment."""
 from pathlib import Path
 import os,hashlib

@@ -1,20 +1,27 @@
-from pathlib import Path
-import os,sys,json,docx,pandas as pd
-root=Path(__file__).resolve().parents[1]
-os.chdir(root)
+from audit import *
+from evidence import prompt
+import json,sys,docx
 sys.path.insert(0,str(root.parent/'pdf_lib'))
 import pymupdf
-d=docx.Document('report/final.docx')
-assert d.styles['Normal'].font.size.pt==11
-s=json.loads(Path('report/solar.json').read_text(encoding='utf8'))
-assert all(any(v in p.text for p in d.paragraphs) for v in s['body'].values())
-r=pd.read_csv('experiment/ranking.csv')
-assert len(r)==r.core.nunique()==8
-assert (r[['CNNscore','CNNaffinity']].rank(ascending=False).sum(axis=1)==r.sumRank).all()
-assert len(pd.read_csv('experiment/poses.csv'))==24
-doc=pymupdf.open('report/final.pdf')
-for i,p in enumerate(doc):
- print(i+1,p.get_text()[:90],p.get_text()[-65:])
- p.get_pixmap(matrix=pymupdf.Matrix(.72,.72)).save(str(root.parent/f'w13_{i}.png'))
-print('pages',len(doc))
-
+R=root/'report'
+def check():
+ s=json.loads((R/'solar.json').read_text(encoding='utf8'))
+ assert s['model']=='upstage/solar-pro4'
+ assert s['input_sha256']==hashlib.sha256(prompt().encode()).hexdigest()
+ assert s['body']==json.JSONDecoder().raw_decode(s['raw'][s['raw'].index('{'):])[0]
+ d=docx.Document(R/'final.docx')
+ assert d.styles['Normal'].font.size.pt==11
+ assert len(d.inline_shapes)==5
+ assert all(v in [p.text for p in d.paragraphs] for v in s['body'].values())
+ pdf=pymupdf.open(R/'final.pdf')
+ assert len(pdf)==5
+ norm=lambda x:''.join(x.split()).replace('\u200b','')
+ txt=norm(''.join(p.get_text() for p in pdf))
+ assert all(norm(v) in txt for v in s['body'].values())
+ rows=[tuple(c.text for c in row.cells) for tb in d.tables for row in tb.rows]
+ for i in read('ranking').itertuples():
+  assert (str(int(i.order)),i.id,f'{i.CNNscore:.4f}',f'{i.CNNaffinity:.3f}',str(int(i.sumRank)),f'{int(i.seed42)} / {int(i.seed137)} / {int(i.seed2026)}') in rows
+ assert all(norm(x) in txt for row in rows for x in row if x.isascii() and x)
+ assert (root/'skill/screening-report/SKILL.md').read_bytes()==(root/'.opencode/skills/screening-report/SKILL.md').read_bytes()
+ print('OK',len(pdf),'pages',len(rows),'rows',hashlib.sha256(json.dumps(rows).encode()).hexdigest())
+if __name__=='__main__':check()

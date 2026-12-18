@@ -8,6 +8,7 @@ from openmm.app import PDBFile
 from openmm import Platform
 os.chdir(Path(__file__).resolve().parents[1]/'experiment')
 random.seed(42)
+Path('study').mkdir(exist_ok=True)
 pdb=''.join(l for l in Path('protein.pdb').read_text().splitlines(True) if l.startswith('ATOM') and int(l[22:26])<552)+'END\n'
 fix=PDBFixer(pdbfile=StringIO(pdb))
 fix.platform=Platform.getPlatformByName('Reference')

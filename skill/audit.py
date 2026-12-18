@@ -60,14 +60,17 @@ def compile_data():
  assert (runs.returncode==0).all() and (runs.poses==3).all()
  assert sorted(zip(runs.id,runs.seed))==sorted((i,j) for i in ids+['OHT'] for j in [42,137,2026])
  ref=Chem.MolFromMolFile(str(E/'OHT_ref.sdf'))
+ box=ref.GetConformer().GetPositions()
  rows=[]
  for r in runs.itertuples():
   f=S/'dock'/f'{r.id}_{r.seed}.sdf'
   mols=list(Chem.SDMolSupplier(str(f),sanitize=r.id=='OHT'))
   assert len(mols)==3
   for j,mol in enumerate(mols):
-   rows.append([r.id,r.seed,j+1,*[mol.GetDoubleProp(k) for k in ('CNNscore','CNNaffinity','minimizedAffinity')],rdMolAlign.CalcRMS(mol,ref) if r.id=='OHT' else np.nan])
- d=pd.DataFrame(rows,columns=['id','seed','pose','CNNscore','CNNaffinity','energy','RMSD'])
+   xyz=mol.GetConformer().GetPositions()[[z.GetIdx() for z in mol.GetAtoms() if z.GetAtomicNum()>1]]
+   inside=bool(((xyz>=box.min(0)-6)&(xyz<=box.max(0)+6)).all())
+   rows.append([r.id,r.seed,j+1,*[mol.GetDoubleProp(k) for k in ('CNNscore','CNNaffinity','minimizedAffinity')],rdMolAlign.CalcRMS(mol,ref) if r.id=='OHT' else np.nan,inside])
+ d=pd.DataFrame(rows,columns=['id','seed','pose','CNNscore','CNNaffinity','energy','RMSD','in_bounds'])
  refd=d[d.id=='OHT']
  assert np.allclose(refd.RMSD,read('redock').rmsd)
  assert refd[refd.pose==1].RMSD.median()<=2

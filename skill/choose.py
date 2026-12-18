@@ -1,5 +1,6 @@
 from descriptors import *
 os.chdir('study')
+Path('dock').mkdir(exist_ok=True)
 data=pd.read_csv('library.csv',keep_default_na=False)
 g=pd.read_csv('admet.csv')
 cols=['HIA_Hou','hERG','AMES','CYP3A4_Veith','DILI']
