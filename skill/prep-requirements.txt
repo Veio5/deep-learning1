@@ -1,0 +1,8 @@
+gemmi==0.7.5
+meeko==0.9.0
+numpy==2.3.5
+openmm==8.6.1
+pdbfixer==1.12.0
+pillow==13.0.0
+rdkit==2026.9.3
+scipy==1.18.1
