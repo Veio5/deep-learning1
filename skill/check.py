@@ -8,6 +8,12 @@ def check():
  assert s['model']=='upstage/solar-pro4'
  assert s['input_sha256']==hashlib.sha256(prompt().encode()).hexdigest()
  assert s['body']==json.JSONDecoder().raw_decode(s['raw'][s['raw'].index('{'):])[0]
+ import re
+ numeric=lambda k:set(re.findall(r'(?<![A-Za-z0-9])\d+(?:\.\d+)?',s['body'][k]))
+ assert {str(int(i)) for i in tests().iloc[1][['FN','FP']]}<=numeric('threshold')
+ assert {str(int(i)) for i in read('generation')[['cores','graph']].values.flatten()}<=numeric('generation')
+ assert '동점' in s['body']['anomaly'] and read('scenarios').query("rule=='geometry' and order==1").id.item() in s['body']['anomaly']
+ assert all(i in s['body']['decision'] for i in read('picks').id)
  d=docx.Document(R/'final.docx')
  assert d.styles['Normal'].font.size.pt==11
  assert len(d.inline_shapes)==6

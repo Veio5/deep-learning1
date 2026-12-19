@@ -1,9 +1,18 @@
-﻿# ERα 표적 유방암 가상 선별
+# ERα 표적 유방암 가상 선별
 
 [Word](report/final.docx) · [PDF](report/final.pdf) · [최종 3종](experiment/final/picks.csv) · [112종 전체 판정](experiment/final/master.csv) · [집필 스킬](skill/screening-report/SKILL.md) · [재현 기록](report/replay.json)
 
 **주후보 BR00709 · 예비 1 CHEMBL174107 · 예비 2 BR03723**  
 세 구조 모두 계산상 후속 실험 대상으로 선정했다. 결합 예측만으로 ERα 억제, 항암 활성 또는 안전성을 입증할 수 없다.
+
+## 2026-12-19 재계산과 민감도 분석
+
+- [최종 흐름도](experiment/final/flow_final.png)와 [단계별 집계](experiment/final/flow_final.csv)는 후보별 판정과 실행 ID를 대조한다. GNINA 112종(ChEMBL 19, BRICS 93), 반복 12종(각 1, 11)이다. history/study/flow.png는 직전 분석의 기록이다.
+- [시드 137 재실행](experiment/final/quality/CHEMBL174107_137.log)에서 CHEMBL174107의 첫 자세 에너지는 +23.0132 kcal/mol로 재현됐다. 리간드 9번 원자(0부터 시작, 탄소)와 LEU536 CD2 사이 거리는 1.975 Å였다. 양의 값과 짧은 접촉은 추가 검토 근거다. 에너지는 GNINA minimizedAffinity이며 실측 결합 자유에너지와 구분한다.
+- [자세별 진단](experiment/final/qc_poses.csv)은 본선 480개, 추가 생성물 81개, 재실행 및 새 시드 54개의 첫 자세와 나머지 자세를 모두 포함한다. 본선 첫 자세 160개 중 5개가 양의 에너지이고 2개가 상자 밖이다. 조건 중복을 제외하면 6개가 경고 대상이다. 이들 중 재평가군에 속하는 사례는 CHEMBL174107 시드 137 한 건이다.
+- [시나리오](experiment/final/scenarios.csv)는 모든 본선 실행에 동일한 사후 규칙을 적용한다. negative는 에너지가 음수인 첫 자세, geometry는 이에 더해 최소 중원자 거리 2 Å 이상 및 OHT 직육면체 범위 안에 있는 첫 자세다. 2 Å는 이 분석의 경고 기준이다. 두 방식 모두 112종에서 다시 뽑은 상위 12종 구성은 동일하다. CHEMBL174107의 시드 137에서는 두 번째 자세가 선택된다. 점수와 순위는 반올림 전에 계산한다.
+- 원래 5개 시드 평균 순위는 BR00709 2.10, CHEMBL174107 2.50이다. 첫 선별 시드를 뺀 no42에서는 둘 다 2.375이다. 동점 해소 전 값을 보존했으며 이전 ranking.csv의 drop42는 동점 해소 후 등수다. 품질 필터에서는 각각 2.20과 1.50으로 역전된다. 기존 후보 선정은 유지하되 두 물질을 모두 실험 검증 대상으로 해석한다.
+- [추가 5개 시드](experiment/final/newseeds.csv)는 최종 세 구조의 반복성 점검에만 쓴다. 15개 첫 자세 모두 경고 조건에 해당하지 않았다. 이전 재실행과 별개로 이번에 3종 × 6개 시드(137 포함) 총 18회를 실행했다.
 
 ## 교수자용 파일 안내
 
@@ -43,6 +52,7 @@ python skill/rank112.py --verify
 저장된 Solar 원문을 다시 조판하려면 아래에서 solar.py만 생략한다. 새 집필에는 OpenCode와 Upstage Solar Pro 4 사용 권한이 필요하며 비용이 발생할 수 있다. opencode auth login으로 로컬 인증한다. 키를 파일에 넣지 않는다. 생성 문장은 달라질 수 있다. 검토 후 수정이 필요하면 skill/screening-report/SKILL.md와 .opencode의 같은 파일을 동기화하고 재생성한다. Word 본문을 직접 수정하지 않는다.
 
 ~~~powershell
+python skill/quality.py --build
 python skill/visual112.py
 python skill/solar.py
 python skill/word.py
@@ -50,7 +60,7 @@ powershell -ExecutionPolicy Bypass -File skill/render.ps1
 python skill/check.py
 ~~~
 
-본문과 제목은 Solar 응답에서 가져오며 표, 그림, 방법 주석, 소제목과 참고문헌은 Python 조판 양식이다. 한 번의 새 집필에서 필수 항목이나 후보 ID 검증에 실패하면 최대 네 번까지 호출한다. Word 데스크톱은 PDF 변환에 필요하다. 검증 코드는 의미상의 모든 오류를 판별하지 못하므로 원문도 함께 검토한다.
+본문과 제목은 Solar 응답에서 가져오며 표, 그림, 방법 주석, 소제목과 참고문헌은 Python 조판 양식이다. 한 번의 새 집필에서 필수 항목이나 후보 ID 검증에 실패하면 최대 네 번까지 호출한다. Word 데스크톱은 PDF 변환에 필요하다. 그림 1 검증은 맑은 고딕과 지정한 Matplotlib 렌더링 환경에서 픽셀을 비교한다. 다른 OS 또는 폰트에서는 차이가 생길 수 있다. 검증 코드는 의미상의 모든 오류를 판별하지 못하므로 원문도 함께 검토한다.
 
 ## 3. 실제 재계산
 
@@ -64,6 +74,7 @@ python skill/rank112.py --build
 python skill/contacts.py
 python skill/batch.py verify
 python skill/rank112.py --verify
+python skill/batch.py quality
 ~~~
 
 REINVENT4는 CLI 전체 대신 공식 Python 모델 클래스를 가져와 사용한다. 소스와 가중치는 저장소 외부에 둔다. 생성 모델과 그래프 모델은 별도 Python 3.12 환경에서 실행한다.

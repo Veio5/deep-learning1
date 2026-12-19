@@ -1,4 +1,4 @@
-"""Post hoc sensitivity audit. Original trial and ranking files stay unchanged."""
+﻿"""Post hoc sensitivity audit. Original trial and ranking files stay unchanged."""
 from rank112 import *
 from scipy.spatial import cKDTree
 import matplotlib.pyplot as plt
@@ -74,7 +74,7 @@ def compute():
 def check():
  for k,v in compute().items():pd.testing.assert_frame_equal(v,read(k),check_dtype=False,atol=1e-8,rtol=1e-8)
  from PIL import Image
- assert np.array_equal(np.asarray(Image.open(BytesIO(chart(flow())))),np.asarray(Image.open(F/'flow_final.png'))),'flow pixels'
+ assert np.array_equal(np.asarray(Image.open(BytesIO(chart(flow())))),np.asarray(Image.open(BytesIO((F/'flow_final.png').read_bytes())))),'flow pixels'
 if __name__=='__main__':
  if '--build' in sys.argv:
   for k,v in compute().items():v.to_csv(F/(k+'.csv'),index=False)
@@ -83,3 +83,4 @@ if __name__=='__main__':
  print(read('newseeds'))
  print(read('scenarios').query('order<=3'))
  print(read('qc_poses').query("folder=='quality' and seed==137 and id=='CHEMBL174107'").to_string(index=False))
+

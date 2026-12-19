@@ -1,17 +1,17 @@
 {
   "date_KST": "2026-12-19",
   "model": "upstage/solar-pro4",
-  "input_sha256": "f1b081aca8c24bf7518ebdd47fc92e3227e9e0f7912cf153dfe5f891abe8783e",
+  "input_sha256": "c569f32243bce300f847cea88f72e7cae0a3698a4d40ce52659641649989d96c",
   "solar_runs": [
     {
-      "raw_sha256": "1a2d4ae7447deb33c7ebb72fcdf4898f1ba0e3a47ec710e7c7296a2885ae8377",
-      "decision": "다섯 시드 평균 순위 기준과 서로 다른 골격 기준을 함께 고려하여 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정하였다.",
-      "stability": "BR00709의 시드를 하나씩 제외하면 순위 범위는 1위에서 2위까지이다. 간 손상 점수 순위에 20% 가중치를 적용하면 CHEMBL174107이 1위가 된다."
+      "raw_sha256": "dd1963ff428ba52a6782c967d0fe7f4d476b1e254a9b42ce3abf61cddee69f92",
+      "decision": "다섯 시드 평균 순위와 서로 다른 골격 기준을 적용하여 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정하였다.",
+      "anomaly": "시드 42를 제외하면 BR00709와 CHEMBL174107이 동점이었다. 사후 품질 필터를 적용하면 CHEMBL174107이 앞선다. 두 후보의 우열이 기준에 따라 달라진다."
     },
     {
-      "raw_sha256": "c73b1fb458ad99621deb4d9c991d991b0aa87c714b2eb3fe4cbeec35e256d39b",
-      "decision": "다섯 시드의 평균 순위와 서로 다른 골격 기준으로 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정했다.",
-      "stability": "BR00709에서 시드를 하나씩 뺀 순위는 1~2위였다. 간 손상 점수 순위에 20% 가중치를 적용했을 때 CHEMBL174107이 1위가 되었다."
+      "raw_sha256": "2ff93358b0e19e90a99f109c099eefba6a86c31d4b74b948246e0a80be04f918",
+      "decision": "다섯 시드 평균 순위와 서로 다른 골격 기준으로 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정하였다.",
+      "anomaly": "시드 42를 제외하면 BR00709와 CHEMBL174107이 동점이나, 사후 품질 필터를 적용하면 CHEMBL174107이 앞서 두 후보의 우열이 기준에 민감함을 보여준다."
     }
   ],
   "pages": [
@@ -19,8 +19,8 @@
     5
   ],
   "identical_figures": 6,
-  "identical_table_rows": 39,
-  "table_sha256": "0461ab2e842222c491a7baea213fb6f0c58f488d8d4e5efdaf6958862190c1ff",
+  "identical_table_rows": 47,
+  "table_sha256": "3b80c45bb0d9a21cc6743f99479715a336de4f75e6889616a8f30aa943c4a030",
   "body_wording_identical": false,
   "GNINA": {
     "seed42_candidates": 112,
@@ -28,12 +28,37 @@
     "additional_generated": 27,
     "candidate_pose_rows": 480,
     "generated_pose_rows": 81,
-    "repeat_check": "Seed 42 for three selected IDs. Nine pose scores and energies, absolute tolerance 1e-6. All other scores audited from archived SDF."
+    "repeat_check": "Seed 42 for three selected IDs. Nine pose scores and energies, absolute tolerance 1e-6. All other scores audited from archived SDF.",
+    "quality_audit": {
+      "repeated_seed": 137,
+      "repeated_ids": 3,
+      "matched_pose_scores": 9,
+      "additional_seeds": [
+        109,
+        293,
+        491,
+        683,
+        881
+      ],
+      "new_first_poses": 15,
+      "new_first_pose_flags": 0,
+      "energy_137_CHEMBL174107": 23.0132,
+      "distance_A": 1.975016
+    }
   },
   "REINVENT4": {
     "draws": 512,
     "independent_generation_csv_sha256": "480334a2fc026346dfa0c21c9af0198ca5f1297d5b328ca704875304a0ae242a",
     "identical_replay": true
   },
-  "negative_test": "Temporary copies with +0.01 applied separately to picks.DILI, ranking.meanRank and allposes.score all failed verification."
+  "negative_test": "Temporary copies with +0.01 applied separately to picks.DILI, ranking.meanRank and allposes.score all failed verification.",
+  "image_hashes": [
+    "704ff8afbb965c0624f1acd7bae56ffb49b2010f300902d2fd2007b0829eca4d",
+    "ef73def28ba3138b4d7b3ee02a8a69f97fe84d6163d579e1731f37d003a15cf4",
+    "9738bddffd016913a0885d12e4bb6a7f6cdccf7c079c26098f94743d7acca3b0",
+    "adbaf0d8ed264a22885c7dc808784addddd23ec24044887b061fac2d33f3657b",
+    "dda9dbeb08243f1dd3b252709dfab1fc83f37280a7ee086cc469da3d9f383834",
+    "baa6c689da3692ee5c48268662913fa09362e5b7f2f99c926d2b4123374d6da1"
+  ],
+  "new_negative_tests": "skill/test_quality.py rejected historic flow image, incorrect ChEMBL count, altered pose energy and altered mean rank."
 }
