@@ -17,6 +17,9 @@ elif phase=='extra':
  p=pd.read_csv('final/extra_join.csv').query('pass_all==True')
  seeds=[42]
  folder=Path('final/extra_dock');folder.mkdir(exist_ok=True)
+elif phase=='quality':
+ p=pd.read_csv('final/picks.csv')
+ seeds=[137,109,293,491,683,881];folder=Path('final/quality');folder.mkdir(exist_ok=True)
 elif phase=='verify':
  p=pd.read_csv('final/picks.csv')
  seeds=[42];folder=Path('final/verify');folder.mkdir(exist_ok=True)
@@ -44,6 +47,7 @@ def run(job):
 with concurrent.futures.ThreadPoolExecutor(4) as ex:
  runs=list(ex.map(run,[(i,s) for s in seeds for i in p.id]))
 pd.DataFrame(runs,columns=['id','seed','code','poses','seconds','aromatic','initial','outside']).to_csv('final/'+('extra_runs' if phase=='extra' else phase)+'.csv',index=False)
+
 
 
 

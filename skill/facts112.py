@@ -30,13 +30,20 @@ def validate():
  assert set(runs.id)==set(v.id)
  return out
 def prompt():
+ import quality
+ quality.check()
  o=validate();p=o['picks']
  c=read('contacts')
  z=c[c.id==p.id.iloc[0]].groupby('residue').seed.nunique().sort_values(ascending=False)
  g=read('generation');t=tests().iloc[1];v=pd.read_csv(E/'history/comparison.csv').iloc[0]
  a=p.filter(regex='^drop').iloc[0];w=o['ranking'].sort_values('riskRank').iloc[0]
  groups=' / '.join(read('groups').groups.iloc[0].split(' / ')[:2]).replace('cyclic imide','고리형 이미드').replace('geminal difluoride','같은 탄소에 결합한 두 플루오린 원자').replace('amide','아마이드').replace('fluorine','불소')
+ sc=read('scenarios').pivot(index='id',columns='rule',values='meanRank')
+ y=read('qc_poses').query("folder=='quality' and seed==137 and pose==1").sort_values('energy').iloc[-1]
  facts=[
+ f'시드 137 재실행: {y.id} 첫 자세 에너지 {y.energy:+.2f} kcal/mol, 최소 거리 {y.distance:.3f} Å. 입체 충돌 가능성만 시사.',
+ '평균 순위 비교 (작을수록 우선): '+str([(i,sc.loc[i,'original'],sc.loc[i,'no42'],sc.loc[i,'geometry']) for i in p.id])+' 순서대로 원래 기준, 시드 42 제외, 사후 품질 필터. 본래 순위 유지.',
+ f'미세조정 전후 112종과의 최대 유사도 평균 {g.sim[0]:.3f}에서 {g.sim[1]:.3f}.',
  f'용해도 평균 절대 오차: 트리 {v.ET_MAE:.3f}, MLP {v.MLP_MAE:.3f}.',
  f'막전위 교란 점수 0.20 기준: 실제 양성 {int(t.FN)}건 통과, 음성 {int(t.FP)}건 제외.',
  f'주후보 {p.id[0]} 구조 특징: {groups}.',
