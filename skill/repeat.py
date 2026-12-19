@@ -4,7 +4,7 @@ import os,sys,subprocess,time,concurrent.futures
 import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import rdMolAlign
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 folder=Path('study/dock');folder.mkdir(exist_ok=True)
 gnina=subprocess.check_output(['wsl','-d','Ubuntu','--','bash','-lc','echo ~/er-tools/gnina']).decode().strip()
 control='--control' in sys.argv

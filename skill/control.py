@@ -3,7 +3,7 @@ import os, subprocess, time
 import numpy as np,pandas as pd
 from rdkit import Chem
 from rdkit.Chem import AllChem,rdMolAlign
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 ref=Chem.MolFromPDBFile('reference.pdb',sanitize=False)
 tpl=Chem.MolFromSmiles('CCC(=C(c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1')
 ref=AllChem.AssignBondOrdersFromTemplate(tpl,ref)

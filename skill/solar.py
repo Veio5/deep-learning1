@@ -2,7 +2,7 @@ from pathlib import Path
 import json,subprocess,os,hashlib,shutil
 os.chdir(Path(__file__).resolve().parents[1])
 def read(f):return Path(f).read_text(encoding='utf8')
-from evidence import prompt as build
+from facts112 import prompt as build
 prompt=build()
 model='upstage/solar-pro4'
 import tempfile
@@ -16,19 +16,16 @@ for attempt in range(4):
   if not parts:raise RuntimeError(r.stderr[-500:]+str([e.get('error',{}).get('name') for e in events]))
   raw=''.join(parts)
   data=json.JSONDecoder().raw_decode(raw[raw.index('{'):])[0]
-  assert set(data)==set( 'title target library models validation selection lead tradeoff limits sensitivity stability control'.split())
-  from audit import verify
-  from audit import read as csv
-  assert '다른 구조를 선호' not in data['selection']
-  import re
-  assert re.search('중복.{0,6}제거(하|했|된|한|후|해|되|를 수행)',data['library'])
-  assert '중복 제거와' not in data['library']
-  assert verify() in data['lead'] and '에스터' in data['lead']
-  assert '유방암' in data['target'] and 'ERα' in data['target']
-  assert 'BRICS' in data['library'] and '3ERT' in data['target']
-  assert csv('ranking').query('DILI<0.5').id.iloc[0] in data['tradeoff']
-  assert 'ERα' in data['title'] and '유방암' in data['title']
-  assert not any(bad in raw for bad in ['BENZ','서술한다','추측하지','누락하지','과장하지','활성형','벤질','포켓 내','효능과 안전성','명시한다','척추','차단하는 ER','수가 줄였다'])
+  from facts112 import read
+  ids=read('picks').id.tolist()
+  assert set(data)==set('title target library selection models validation threshold control stability structure decision generation limits'.split())
+  assert all(i in data['decision'] for i in ids)
+  assert ids[0] in data['structure'] and ids[0] in data['stability']
+  assert 'OHT' in data['target'] and not any(x in raw for x in ['스트라디올','결정트리','에스트라디올'])
+  assert read('ranking').sort_values('riskRank').id.iloc[0] in data['stability']
+  assert all(str(x) in data['generation'] for x in read('generation')[['graph','cores']].values.flatten())
+  assert '3ERT' in data['target'] and 'BRICS' in data['library']
+  assert not any(k in raw for k in ['척추','차단하는 ER','활성형','무독성','치료 효과가 입증'])
   break
  except (ValueError,AssertionError,KeyError):
   if attempt==3:raise

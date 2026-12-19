@@ -1,7 +1,7 @@
 """Compare another checkout, including numeric drift but excluding run time."""
 from audit import *
 import sys
-other=Path(sys.argv[1]).resolve()/'experiment'
+other=Path(sys.argv[1]).resolve()/'experiment/history'
 for name in ['paired_test','MMP_test','metrics','enrichment','study/parents','study/library','study/admet','study/decisions','study/selected','study/redock','study/poses','study/ranking','study/sensitivity','study/candidates']:
  a=pd.read_csv(E/(name+'.csv'));b=pd.read_csv(other/(name+'.csv'))
  assert list(a)==list(b) and a.shape==b.shape,name

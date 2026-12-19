@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 import numpy as np,pandas as pd
 import matplotlib
 matplotlib.use('Agg')

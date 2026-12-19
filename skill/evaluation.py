@@ -4,7 +4,7 @@ from rdkit import Chem,RDLogger
 from rdkit.Chem.Scaffolds.MurckoScaffold import MurckoScaffoldSmiles
 from sklearn.metrics import roc_auc_score,average_precision_score,mean_absolute_error
 from sklearn.model_selection import GroupShuffleSplit
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 RDLogger.DisableLog('rdApp.*')
 bace=Path('bace.csv').exists()
 def read(n):return pd.read_csv(n+'.csv',keep_default_na=False)

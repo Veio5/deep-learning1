@@ -3,7 +3,7 @@ import pandas as pd,numpy as np,os,hashlib
 from rdkit import Chem
 from rdkit.Chem import rdMolAlign
 root=Path(__file__).resolve().parents[1]
-E=root/'experiment'
+E=root/'experiment/history'
 S=E/'study'
 def read(n):return pd.read_csv(S/(n+'.csv'),keep_default_na=False,na_values=[''])
 def rank(d):

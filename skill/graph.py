@@ -4,7 +4,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 """Run in the pinned Python 3.12 environment."""
 from pathlib import Path
 import os,hashlib
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 import torch,pandas as pd
 torch.set_num_threads(3)
 from admet_ai import ADMETModel

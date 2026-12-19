@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error
 from rdkit import Chem
 from rdkit.Chem.Scaffolds.MurckoScaffold import MurckoScaffoldSmiles
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 from descriptors import clean,features
 d=clean(pd.read_csv('delaney-processed.csv',encoding='latin1')).drop_duplicates('key')
 x=np.array([features(m) for m in d.m]);y=d['measured log solubility in mols per litre'].to_numpy()

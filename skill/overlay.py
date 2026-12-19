@@ -4,7 +4,7 @@ from rdkit import Chem
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-os.chdir(Path(__file__).resolve().parents[1]/'experiment')
+os.chdir(Path(__file__).resolve().parents[1]/'experiment/history')
 plt.rcParams.update({'font.family':'Malgun Gothic','font.size':12,'axes.unicode_minus':False})
 ref=Chem.MolFromMolFile('OHT_ref.sdf')
 xyz=ref.GetConformer().GetPositions()
