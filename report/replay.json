@@ -1,35 +1,39 @@
 {
-  "date_KST": "2026-12-18",
-  "recalculation": {
-    "inputs": "same prepared OHT and receptor; same GNINA binary and seeds; reran local training, BRICS, graph inference, OHT and candidate docking in separate checkout",
-    "comparison": "skill/compare.py",
-    "structures": 8400,
-    "graph_rows": 1204,
-    "pose_rows": 117,
-    "ranked": 12,
-    "max_abs_difference_final_csv": 0,
-    "max_abs_difference_test_summary": 4.572754030429671e-06,
-    "negative_test": "adding 0.01 to first CNNscore in a temporary copy of study/ranking.csv raised AssertionError"
+  "date_KST": "2026-12-19",
+  "model": "upstage/solar-pro4",
+  "input_sha256": "f1b081aca8c24bf7518ebdd47fc92e3227e9e0f7912cf153dfe5f891abe8783e",
+  "solar_runs": [
+    {
+      "raw_sha256": "1a2d4ae7447deb33c7ebb72fcdf4898f1ba0e3a47ec710e7c7296a2885ae8377",
+      "decision": "다섯 시드 평균 순위 기준과 서로 다른 골격 기준을 함께 고려하여 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정하였다.",
+      "stability": "BR00709의 시드를 하나씩 제외하면 순위 범위는 1위에서 2위까지이다. 간 손상 점수 순위에 20% 가중치를 적용하면 CHEMBL174107이 1위가 된다."
+    },
+    {
+      "raw_sha256": "c73b1fb458ad99621deb4d9c991d991b0aa87c714b2eb3fe4cbeec35e256d39b",
+      "decision": "다섯 시드의 평균 순위와 서로 다른 골격 기준으로 주후보 BR00709, 예비 후보 CHEMBL174107과 BR03723을 선정했다.",
+      "stability": "BR00709에서 시드를 하나씩 뺀 순위는 1~2위였다. 간 손상 점수 순위에 20% 가중치를 적용했을 때 CHEMBL174107이 1위가 되었다."
+    }
+  ],
+  "pages": [
+    5,
+    5
+  ],
+  "identical_figures": 6,
+  "identical_table_rows": 39,
+  "table_sha256": "0461ab2e842222c491a7baea213fb6f0c58f488d8d4e5efdaf6958862190c1ff",
+  "body_wording_identical": false,
+  "GNINA": {
+    "seed42_candidates": 112,
+    "follow_up_12_times_4": 48,
+    "additional_generated": 27,
+    "candidate_pose_rows": 480,
+    "generated_pose_rows": 81,
+    "repeat_check": "Seed 42 for three selected IDs. Nine pose scores and energies, absolute tolerance 1e-6. All other scores audited from archived SDF."
   },
-  "solar_replay": {
-    "model": "upstage/solar-pro4",
-    "input_sha256": "e88c633ed7ae13dff7b858af353313acfed6b45b92c265db2b457c762deb7f7d",
-    "independent_response_sha256": "453721a7afd5fd7996b49d1c9f5e20c54947a06357ddc9cce74ebd6f1ce55b17",
-    "identical_prose": false,
-    "identical_plots": 5,
-    "identical_table_rows": 51,
-    "table_sha256": "09199ae215ae57cf6ccfee9ae9424bd30f6209aeeee58cbd8fae51646aae42ba",
-    "output_pages": [
-      5,
-      5
-    ],
-    "lead": [
-      "CHEMBL1682808은 벤젠 고리와 질소를 포함한 융합 고리가 에스터 결합을 통해 이어진 구조를 가진다.",
-      "CHEMBL1682808은 벤젠 고리와 질소를 포함한 융합 고리가 에스터 결합을 통해 이어진 구조이다."
-    ],
-    "tradeoff": [
-      "종합 선두의 간 손상 예측 점수가 높으며, DILI 기준을 추가하였을 때 BR03922만 잔류하고 도킹 순위는 최하위였다.",
-      "종합 선두의 간 손상 예측 점수가 높으며 기준을 추가했을 때 BR03922만 잔류하고 도킹 순위는 최하위였다."
-    ]
-  }
+  "REINVENT4": {
+    "draws": 512,
+    "independent_generation_csv_sha256": "480334a2fc026346dfa0c21c9af0198ca5f1297d5b328ca704875304a0ae242a",
+    "identical_replay": true
+  },
+  "negative_test": "Temporary copies with +0.01 applied separately to picks.DILI, ranking.meanRank and allposes.score all failed verification."
 }
